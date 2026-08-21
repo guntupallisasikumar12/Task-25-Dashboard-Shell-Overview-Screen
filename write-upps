@@ -1,0 +1,22 @@
+1. Role-Based Sidebar Filtering
+
+​Where: Inside the sidebar component by reading the user's role directly from the useAuthStore.
+​Why: It avoids prop drilling through multiple parent route components,
+keeping state centralized and accessible anywhere in the app instantly.
+
+​2. Zustand Persist Middleware
+
+​What it does: Saves the auth state (like tokens or user roles) to localStorage or sessionStorage.
+​What breaks: If removed, refreshing the page wipes the login state, 
+logging the user out instantly and redirecting them to the login screen.
+
+​3. Zod Outside a Full Form
+
+​Where: Used for validating a single standalone input or environment/configuration variable.
+​Why: It ensures type safety and consistent validation rules without needing to build a heavy form wrapper.
+
+​4. Production-Readiness Checklist (Missing Items)
+
+​Real Auth Protection: Securing routes with actual backend token verification instead of mock checks.
+​Real API Integration: Replacing mock/local data with live database calls (e.g., using React Query or Axios).
+​Error & Loading States: Adding proper fallbacks, error boundaries, and loading skeletons for network requests.
